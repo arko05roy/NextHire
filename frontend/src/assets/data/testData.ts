@@ -1,224 +1,361 @@
-const items = [
-  {
-    id: 1,
-    name: "Classic Elegance",
-    desc: "A clean and timeless template with a focus on simplicity and professionalism.",
-    tags: ["classic", "professional", "elegant"],
-    rating: 4,
-    template: `
-      <div class="h-full bg-black p-10 font-sans text-neutral-400 flex flex-col justify-between">
-        <div class="content">
-          <h1 class="text-4xl font-bold">{{name}}</h1>
-          
-          <p class="text-lg font-bold">{{jobTitle}}</p> 
-          <p class="text-sm py-2 text-neutral-500">{{about}}</p>
-          <a href="{{linkedinUrl}}">
-              Linkedin
-            </a>
-            <a href="{{githubUrl}}">
-              Github
-              </a>
-          <div class="skills flex gap-2 mt-2">
-            <!--[[SkillsTemplate=<div class="text-lime-700">{{skill}}</div>]]-->
-            <h1 class="text-xl font-bold flex flex-col items-center justify-center">Skills:</h1>
-              {{skillsTemplate}}
-          </div>
-          <div class="education">
-            <!--[[EducationTemplate=<div class=""><span class="text-lime-600">{{education.type}}</span> <span class="text-neutral-300">[{{education.cgpa}}]</span>: {{education.name}}</div>]]-->
-            <h1 class="text-xl font-bold">Education:</h1>
-            <div class="">{{educationTemplate}}</div>
-          </div>
-            <div class="experience">
-            <!--[[ExperienceTemplate=<div class=""><span class="text-lime-600">{{experience.designation}}</span> <span class="text-neutral-300">[{{experience.duration}}]</span>: {{experience.company}}</div>]]-->
-            <h1 class="text-xl font-bold">Experience:</h1>
-            <div class="">{{experienceTemplate}}</div>
-          </div>
-            <div class="projects">
-            <!--[[ProjectsTemplate=<div class="flex flex-col">{{project.name}}: <p>{{DescriptionTemplate}}</p><p>{{LinksTemplate}}</p> </div>]]-->
-            <!--[[ProjectDescriptionTemplate=<div class="flex gap-2 text-amber-400">{{project.description}} </div>]]-->
-            <!--[[ProjectLinkTemplate=<div class="flex gap-2 text-blue-200">{{project.links}}</div>]]-->
-            <h1 class="text-xl font-bold">Projects:</h1>
-            <div class="">{{projectsTemplate}}</div>
-          </div>
-        </div>
-        <div class="footer flex gap-2"> 
-          <h1 class="text-lg font-bold">Contact:</h1>
-          <div class="flex gap-2 items-center">
-            <p class="text-neutral-500">Email: {{email}}</p>
-            <p class="text-neutral-500">Phone: {{phone}}</p>
-          </div>
-        </div>
+const resumeTemplates = [
+    {
+      id: 1,
+      rating: 4.8,
+      name: "Neon Nights",
+      desc: "A cyberpunk-inspired design with neon accents and dark mode aesthetics",
+      tags: ["dark", "modern", "cyberpunk", "neon"],
+      template: `
+          <div class="h-full bg-gray-900 p-4 font-sans text-gray-100">
+            <div class="m-5">
+              <header class="border-b border-pink-500/30  mb-5">
+                <h1 class="text-4xl font-bold text-indigo-300">{{name}}</h1>
+                <p class="text-xl text-pink-400 mt-2">{{jobTitle}}</p>
+                <p class="text-gray-400 mt-4 max-w-2xl text-sm mb-2">{{about}}</p>
+              </header>
+              
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                  <!--[[ExperienceTemplate=<div class="bg-gray-800/50 p-4 rounded border border-pink-500/20 mb-3"><h3 class="text-pink-400 text-lg">{{experience.designation}}</h3><p class="text-sm text-gray-400">{{experience.company}} | {{experience.duration}}</p></div>]]-->
+                  <section class="bg-gray-800/50 p-4 md:p-6 rounded-lg backdrop-blur overflow-auto max-h-[500px]">
+                    <h2 class="text-xl md:text-2xl font-bold text-cyan-400 mb-4 py-2">Experience</h2>
+                    {{experienceTemplate}}
+                  </section>
+                  
+                  <!--[[ProjectsTemplate=<div class="flex flex-col bg-gray-800/50 p-4 rounded border border-pink-500/20 mb-3"><h3 class="text-pink-400 text-lg">{{project.name}}</h3><p class="text-sm text-gray-400">{{project.description}}</p><a href="{{project.link}}" class="text-cyan-400 text-sm hover:text-cyan-300">View Project →</a></div>]]-->
+                  <section class="bg-gray-800/50 p-4 md:p-6 rounded-lg backdrop-blur overflow-auto max-h-[500px]">
+                    <h2 class="text-xl font-bold text-cyan-400 mb-4 py-2">Projects</h2>
+                    {{projectsTemplate}}
+                  </section>
+                </div>
+                
+                <aside class="space-y-6">
+                  <!--[[SkillsTemplate=<span class="m-2 text-pink-400 text-sm ">{{skill}}</span>]]-->
+                  <section class="bg-gray-800/50 p-4 md:p-6 rounded-lg backdrop-blur">
+                    <h2 class="text-xl md:text-2xl font-bold text-cyan-400 mb-4">Skills</h2>
+                    <div class="flex flex-wrap overflow-auto max-h-[200px]">
+                      {{skillsTemplate}}
+                    </div>
+                  </section>
+    
 
-      </div>
-    `,
-  },
-  {
-    id: 2,
-    name: "Modern Minimalist",
-    desc: "A sleek and contemporary template for tech-savvy professionals.",
-    tags: ["modern", "minimal", "tech"],
-    rating: 5,
-    template: `
-      <div style="font-family: 'Helvetica', sans-serif; padding: 20px; background-color: #f9f9f9; color: #444;">
-        <h1 style="text-align: center; font-size: 26px;">Modern Minimalist</h1>
-        <p style="font-size: 18px; text-align: center;">A sleek template for modern professionals in the tech industry.</p>
-        <div>
-          <h3>Skills</h3>
-          <ul>
-            <li>React.js</li>
-            <li>Node.js</li>
-            <li>JavaScript</li>
-          </ul>
+    
+                  <!--[[LanguagesTemplate=<span class="rounded-full text-cyan-400 text-sm m-1">{{language}}</span>]]-->
+                  <section class="bg-gray-800/50 p-4 md:p-6 rounded-lg backdrop-blur">
+                    <h2 class="text-xl md:text-2xl font-bold text-cyan-400 mb-4">Languages</h2>
+                    <div class="flex flex-wrap overflow-auto max-h-[150px]">
+                      {{languagesTemplate}}
+                    </div>
+                  </section>
+    
+    
+                  <!--[[LibrariesTemplate=<span class="rounded-full text-purple-400 text-sm m-1">{{library}}</span>]]-->
+                  <section class="bg-gray-800/50 p-4 md:p-6 rounded-lg backdrop-blur">
+                    <h2 class="text-xl md:text-2xl font-bold text-cyan-400 mb-4">Libraries</h2>
+                    <div class="flex flex-wrap overflow-auto max-h-[150px]">
+                      {{librariesTemplate}}
+                    </div>
+                  </section>
+                  
+                </aside>
+                
+              </div>
+              <footer class="bg-gray-800/50 p-4 rounded-lg mt-3">
+                    <div class="flex flex-row justify-between  items-center">
+                      <div class="space-y-2">
+                        <p class="text-gray-400 text-sm">Call me at <a href="tel:+1234567890" class="text-white hover:text-gray-300">{{phone}}</a></p>
+                        <p class="text-gray-400 text-sm">Or email me at <a href="mailto:{{email}}" class="text-white hover:text-gray-300">{{email}}</a></p>
+                      </div>
+                      <div class="space-y-2">
+                        <p class="text-gray-400 text-sm">You can also find me on <a href="{{github}}" class="text-white hover:text-gray-300">GitHub</a></p>
+                        <p class="text-gray-400 text-sm">Or connect with me on <a href="{{linkedin}}" class="text-white hover:text-gray-300">LinkedIn</a></p>
+                      </div>
+                    </div>
+                  </footer>
+            </div>
+          </div>
+        `,
+    },
+    // Similar changes for other templates...
+    {
+      id: 2,
+      rating: 4.9,
+      name: "Minimal Swiss",
+      desc: "Clean and minimal design inspired by Swiss typography",
+      tags: ["minimal", "clean", "typography", "professional"],
+      template: `
+          <div class="min-h-screen bg-white p-4 md:p-8 font-sans text-gray-900 overflow-x-hidden">
+            <div class="max-w-6xl mx-auto">
+              <header class="mb-12">
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight truncate">{{name}}</h1>
+                <p class="text-xl md:text-2xl text-gray-500 mt-4 truncate">{{jobTitle}}</p>
+                <p class="text-gray-600 mt-6 max-w-2xl text-sm md:text-base line-clamp-3">{{about}}</p>
+              </header>
+    
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-8 space-y-8">
+                  <!--[[ExperienceTemplate=<div class="mb-6 pb-6 border-b border-gray-100">
+                    <h3 class="text-lg md:text-xl font-bold truncate">{{experience.designation}}</h3>
+                    <p class="text-gray-500 truncate">{{experience.company}} | {{experience.duration}}</p>
+                  </div>]]-->
+                  <section class="overflow-auto max-h-[500px]">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-6 sticky top-0 bg-white py-2">Experience</h2>
+                    {{experienceTemplate}}
+                  </section>
+    
+                  <!--[[ProjectsTemplate=<div class="mb-6 pb-6 border-b border-gray-100">
+                    <h3 class="text-lg md:text-xl font-bold truncate">{{project.name}}</h3>
+                    <p class="text-gray-600 mt-2 line-clamp-2">{{project.description}}</p>
+                    <a href="{{project.link}}" class="text-blue-600 hover:text-blue-800 mt-2 inline-block truncate">View Project</a>
+                  </div>]]-->
+                  <section class="overflow-auto max-h-[500px]">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-6 sticky top-0 bg-white py-2">Projects</h2>
+                    {{projectsTemplate}}
+                  </section>
+                </div>
+    
+                <div class="lg:col-span-4 space-y-8">
+                  <!--[[SkillsTemplate=<span class="inline-block px-3 py-1 bg-gray-100 rounded-md text-gray-800 m-1 truncate max-w-full">{{skill}}</span>]]-->
+                  <section>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Skills</h2>
+                    <div class="flex flex-wrap overflow-auto max-h-[200px]">
+                      {{skillsTemplate}}
+                    </div>
+                  </section>
+    
+                  <!--[[EducationTemplate=<div class="mb-4 pb-4 border-b border-gray-100">
+                    <h3 class="font-bold truncate">{{education.type}}</h3>
+                    <p class="text-gray-600 truncate">{{education.name}}</p>
+                    <p class="text-gray-500 truncate">GPA: {{education.cgpa}}</p>
+                  </div>]]-->
+                  <section class="overflow-auto max-h-[300px]">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 sticky top-0 bg-white py-2">Education</h2>
+                    {{educationTemplate}}
+                  </section>
+    
+                  <!--[[LanguagesTemplate=<span class="inline-block px-3 py-1 bg-blue-50 text-blue-800 rounded-md m-1 truncate max-w-full">{{language}}</span>]]-->
+                  <section>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Languages</h2>
+                    <div class="flex flex-wrap overflow-auto max-h-[150px]">
+                      {{languagesTemplate}}
+                    </div>
+                  </section>
+    
+                  <!--[[FrameworksTemplate=<span class="inline-block px-3 py-1 bg-green-50 text-green-800 rounded-md m-1 truncate max-w-full">{{framework}}</span>]]-->
+                  <section>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Frameworks</h2>
+                    <div class="flex flex-wrap overflow-auto max-h-[150px]">
+                      {{frameworksTemplate}}
+                    </div>
+                  </section>
+    
+                  <!--[[LibrariesTemplate=<span class="inline-block px-3 py-1 bg-purple-50 text-purple-800 rounded-md m-1 truncate max-w-full">{{library}}</span>]]-->
+                  <section>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Libraries</h2>
+                    <div class="flex flex-wrap overflow-auto max-h-[150px]">
+                      {{librariesTemplate}}
+                    </div>
+                  </section>
+    
+                  <!--[[DeveloperToolsTemplate=<span class="inline-block px-3 py-1 bg-orange-50 text-orange-800 rounded-md m-1 truncate max-w-full">{{developerTool}}</span>]]-->
+                  <section>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Developer Tools</h2>
+                    <div class="flex flex-wrap overflow-auto max-h-[150px]">
+                      {{developerToolsTemplate}}
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+    },
+    // Would you like me to continue with the remaining templates?
+    {
+      id: 3,
+      rating: 4.7,
+      name: "Code Terminal",
+      desc: "Developer-focused design with terminal aesthetics",
+      tags: ["developer", "terminal", "tech", "retro"],
+      template: `
+        <div class="min-h-full bg-gray-950 p-6 font-mono text-green-500">
+          <div class="max-w-4xl mx-auto border border-green-500/30 rounded-lg">
+            <header class="border-b border-green-500/30 p-6">
+              <div class="flex items-center gap-2 mb-4">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+              </div>
+              <h1 class="text-4xl mb-2">
+                <span class="text-green-300">~/</span>{{name}}
+              </h1>
+              <p class="text-xl text-green-400">{{jobTitle}}</p>
+              <p class="mt-4 text-green-300/80">{{about}}</p>
+            </header>
+  
+            <div class="p-6 space-y-6">
+              <!--[[ExperienceTemplate=<div class="mb-4 border-l-2 border-green-500/30 pl-4">
+                <span class="text-green-300">$ {{experience.designation}}</span>
+                <p class="text-green-400/80">{{experience.company}} | {{experience.duration}}</p>
+              </div>]]-->
+              <section>
+                <h2 class="text-xl mb-4 text-green-300">$ cat experience.txt</h2>
+                {{experienceTemplate}}
+              </section>
+  
+              <!--[[ProjectsTemplate=<div class="mb-4 border-l-2 border-green-500/30 pl-4"><span class="text-green-300">$ {{project.name}}</span><p class="text-green-400/80">{{project.description}}</p><a href="{{project.link}}" class="text-green-500 hover:text-green-400">> View</a></div>]]-->
+              <section>
+                <h2 class="text-xl mb-4 text-green-300">$ cat projects.txt</h2>
+                {{projectsTemplate}}
+              </section>
+  
+              <!--[[SkillsTemplate=<span class="inline-block px-2 py-1 border border-green-500/30 text-green-400 mr-2 mb-2">{{skill}}</span>]]-->
+              <section>
+                <h2 class="text-xl mb-4 text-green-300">$ ls skills/</h2>
+                <div class="flex flex-wrap">
+                  {{skillsTemplate}}
+                </div>
+              </section>
+  
+              <!--[[EducationTemplate=<div class="mb-4 border-l-2 border-green-500/30 pl-4">
+                <span class="text-green-300">$ {{education.type}}</span>
+                <p class="text-green-400/80">{{education.name}} | GPA: {{education.cgpa}}</p>
+              </div>]]-->
+              <section>
+                <h2 class="text-xl mb-4 text-green-300">$ cat education.txt</h2>
+                {{educationTemplate}}
+              </section>
+  
+              <!--[[LanguagesTemplate=<span class="inline-block px-2 py-1 border border-green-500/30 text-green-400 mr-2 mb-2">{{language}}</span>]]-->
+              <section>
+                <h2 class="text-xl mb-4 text-green-300">$ ls languages/</h2>
+                <div class="flex flex-wrap">
+                  {{languagesTemplate}}
+                </div>
+              </section>
+  
+              <!--[[FrameworksTemplate=<span class="inline-block px-2 py-1 border border-green-500/30 text-green-400 mr-2 mb-2">{{framework}}</span>]]-->
+              <section>
+                <h2 class="text-xl mb-4 text-green-300">$ ls frameworks/</h2>
+                <div class="flex flex-wrap">
+                  {{frameworksTemplate}}
+                </div>
+              </section>
+              <!--[[LibrariesTemplate=<span class="inline-block px-2 py-1 border border-green-500/30 text-green-400 mr-2 mb-2">{{library}}</span>]]-->
+              <section>
+                <h2 class="text-xl mb-4 text-green-300">$ ls libraries/</h2>
+                <div class="flex flex-wrap">
+                  {{librariesTemplate}}
+                </div>
+              </section>
+  
+              <!--[[DeveloperToolsTemplate=<span class="inline-block px-2 py-1 border border-green-500/30 text-green-400 mr-2 mb-2">{{developerTool}}</span>]]-->
+              <section>
+                <h2 class="text-xl mb-4 text-green-300">$ ls developer-tools/</h2>
+                <div class="flex flex-wrap">
+                  {{developerToolsTemplate}}
+                </div>
+              </section>
+            </div>
+          </div>
         </div>
-      </div>
-    `,
-  },
-  {
-    id: 3,
-    name: "Creative Spark",
-    desc: "A vibrant and dynamic template tailored for creative individuals.",
-    tags: ["creative", "colorful", "dynamic"],
-    rating: 4,
-    template: `
-      <div style="font-family: 'Courier New', monospace; background-color: #f0f0f0; padding: 30px;">
-        <h1 style="color: #ff6600; text-align: center;">Creative Spark</h1>
-        <p style="color: #333;">A vibrant template for designers, artists, and other creative professionals.</p>
-        <h3>Portfolio</h3>
-        <ul>
-          <li>Graphic Designer for XYZ Art Studio</li>
-          <li>Freelance Illustrator</li>
-        </ul>
-      </div>
-    `,
-  },
-  {
-    id: 4,
-    name: "Executive Appeal",
-    desc: "A polished and formal template for high-level executives.",
-    tags: ["executive", "formal", "polished"],
-    rating: 5,
-    template: `
-      <div style="font-family: 'Times New Roman', serif; background-color: #ffffff; padding: 25px;">
-        <h1 style="text-align: center; font-size: 28px;">Executive Appeal</h1>
-        <p style="font-size: 18px;">A sophisticated and formal template for senior professionals.</p>
-        <h3>Executive Summary</h3>
-        <ul>
-          <li>Leading teams at Fortune 500 companies</li>
-          <li>Extensive experience in management and strategy</li>
-        </ul>
-      </div>
-    `,
-  },
-  {
-    id: 5,
-    name: "Academic Scholar",
-    desc: "A detailed template with a focus on academic achievements and research.",
-    tags: ["academic", "detailed", "research"],
-    rating: 5,
-    template: `
-      <div style="font-family: 'Georgia', serif; padding: 30px;">
-        <h1 style="text-align: center;">Academic Scholar</h1>
-        <p>This template is perfect for academic professionals or researchers.</p>
-        <h3>Research Experience</h3>
-        <ul>
-          <li>Research Assistant at ABC University</li>
-          <li>Published articles in top-tier journals</li>
-        </ul>
-      </div>
-    `,
-  },
-  {
-    id: 6,
-    name: "Bold Impact",
-    desc: "A bold and striking template for professionals who want to stand out.",
-    tags: ["bold", "impactful", "unique"],
-    rating: 3,
-    template: `
-      <div style="font-family: 'Impact', sans-serif; padding: 20px; background-color: #000; color: #fff;">
-        <h1 style="text-align: center;">Bold Impact</h1>
-        <p>Make an impact with this bold and eye-catching template.</p>
-        <h3>Skills</h3>
-        <ul>
-          <li>Public Speaking</li>
-          <li>Leadership</li>
-          <li>Strategic Planning</li>
-        </ul>
-      </div>
-    `,
-  },
-  {
-    id: 7,
-    name: "Traditional Professional",
-    desc: "A traditional template that emphasizes work experience and skills.",
-    tags: ["traditional", "experience-focused", "skills"],
-    rating: 4,
-    template: `
-      <div style="font-family: 'Verdana', sans-serif; padding: 20px; border: 2px solid #ccc;">
-        <h1 style="text-align: center;">Traditional Professional</h1>
-        <p>Designed for professionals looking to showcase experience and skills.</p>
-        <h3>Work Experience</h3>
-        <ul>
-          <li>Sales Manager at XYZ Corp</li>
-          <li>Marketing Specialist at ABC Inc.</li>
-        </ul>
-      </div>
-    `,
-  },
-  {
-    id: 8,
-    name: "Freelancer Portfolio",
-    desc: "A visually appealing template designed to showcase portfolio work.",
-    tags: ["freelancer", "portfolio", "creative"],
-    rating: 4,
-    template: `
-      <div style="font-family: 'Tahoma', sans-serif; padding: 20px; background-color: #fafafa;">
-        <h1 style="text-align: center;">Freelancer Portfolio</h1>
-        <p>A perfect template for freelancers to showcase their work.</p>
-        <h3>Portfolio Highlights</h3>
-        <ul>
-          <li>Web Design for XYZ Company</li>
-          <li>Logo Design for ABC Business</li>
-        </ul>
-      </div>
-    `,
-  },
-  {
-    id: 9,
-    name: "Graduate Starter",
-    desc: "A concise and straightforward template for fresh graduates entering the workforce.",
-    tags: ["graduate", "starter", "concise"],
-    rating: 3,
-    template: `
-      <div style="font-family: Arial, sans-serif; padding: 20px; background-color: #f1f1f1;">
-        <h1 style="text-align: center;">Graduate Starter</h1>
-        <p>Designed for recent graduates with limited work experience.</p>
-        <h3>Education</h3>
-        <ul>
-          <li>Bachelor of Science in Computer Science</li>
-          <li>University of XYZ</li>
-        </ul>
-      </div>
-    `,
-  },
-  {
-    id: 10,
-    name: "Tech Guru",
-    desc: "A modern and innovative template for professionals in the tech industry.",
-    tags: ["tech", "modern", "innovative"],
-    rating: 5,
-    template: `
-      <div style="font-family: 'Roboto', sans-serif; padding: 20px; background-color: #fff;">
-        <h1 style="text-align: center; color: #333;">Tech Guru</h1>
-        <p>This template is ideal for tech professionals with cutting-edge skills.</p>
-        <h3>Technical Skills</h3>
-        <ul>
-          <li>Python</li>
-          <li>Machine Learning</li>
-          <li>Web Development</li>
-        </ul>
-      </div>
-    `,
-  },
-];
-
-export default items;
+      `,
+    },
+    {
+      id: 4,
+      rating: 4.6,
+      name: "Creative Cards",
+      desc: "Modern card-based layout with playful gradients and shadows",
+      tags: ["creative", "colorful", "modern", "cards"],
+      template: `
+        <div class="min-h-full bg-gradient-to-br from-purple-100 to-pink-100 p-8 font-sans">
+          <div class="max-w-5xl mx-auto">
+            <header class="text-center mb-12">
+              <h1 class="text-5xl font-black text-purple-900">{{name}}</h1>
+              <p class="text-2xl text-purple-600 mt-2">{{jobTitle}}</p>
+              <p class="text-purple-700 mt-4 max-w-2xl mx-auto">{{about}}</p>
+            </header>
+  
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div class="space-y-8">
+                <!--[[ExperienceTemplate=<div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                  <h3 class="text-xl font-bold text-purple-900">{{experience.designation}}</h3>
+                  <p class="text-purple-600">{{experience.company}}</p>
+                  <p class="text-purple-500 text-sm">{{experience.duration}}</p>
+                </div>]]-->
+                <section>
+                  <h2 class="text-2xl font-bold text-purple-900 mb-6">Experience</h2>
+                  {{experienceTemplate}}
+                </section>
+  
+                <!--[[ProjectsTemplate=<div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                  <h3 class="text-xl font-bold text-purple-900">{{project.name}}</h3>
+                  <p class="text-purple-700">{{project.description}}</p>
+                  <a href="{{project.link}}" class="text-purple-500 hover:text-purple-600 mt-2 inline-block">View Project →</a>
+                </div>]]-->
+                <section>
+                  <h2 class="text-2xl font-bold text-purple-900 mb-6">Projects</h2>
+                  {{projectsTemplate}}
+                </section>
+  
+                <!--[[SkillsTemplate=<span class="inline-block px-4 py-2 bg-purple-100 text-purple-700 rounded-full m-1">{{skill}}</span>]]-->
+                <section class="bg-white rounded-xl p-6 shadow-lg">
+                  <h2 class="text-2xl font-bold text-purple-900 mb-6">Skills</h2>
+                  <div class="flex flex-wrap">
+                    {{skillsTemplate}}
+                  </div>
+                </section>
+              </div>
+  
+              <div class="space-y-8">
+                <!--[[EducationTemplate=<div class="bg-white rounded-xl p-6 shadow-lg mb-4">
+                  <h3 class="font-bold text-purple-900">{{education.type}}</h3>
+                  <p class="text-purple-700">{{education.name}}</p>
+                  <p class="text-purple-500">GPA: {{education.cgpa}}</p>
+                </div>]]-->
+                <section>
+                  <h2 class="text-2xl font-bold text-purple-900 mb-6">Education</h2>
+                  {{educationTemplate}}
+                </section>
+  
+                <!--[[LanguagesTemplate=<span class="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full m-1">{{language}}</span>]]-->
+                <section class="bg-white rounded-xl p-6 shadow-lg">
+                  <h2 class="text-2xl font-bold text-purple-900 mb-6">Languages</h2>
+                  <div class="flex flex-wrap">
+                    {{languagesTemplate}}
+                  </div>
+                </section>
+  
+                <!--[[FrameworksTemplate=<span class="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full m-1">{{framework}}</span>]]-->
+                <section class="bg-white rounded-xl p-6 shadow-lg">
+                  <h2 class="text-2xl font-bold text-purple-900 mb-6">Frameworks</h2>
+                  <div class="flex flex-wrap">
+                    {{frameworksTemplate}}
+                  </div>
+                </section>
+  
+                <!--[[LibrariesTemplate=<span class="inline-block px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full m-1">{{library}}</span>]]-->
+                <section class="bg-white rounded-xl p-6 shadow-lg">
+                  <h2 class="text-2xl font-bold text-purple-900 mb-6">Libraries</h2>
+                  <div class="flex flex-wrap">
+                    {{librariesTemplate}}
+                  </div>
+                </section>
+  
+                <!--[[DeveloperToolsTemplate=<span class="inline-block px-4 py-2 bg-orange-100 text-orange-700 rounded-full m-1">{{developerTool}}</span>]]-->
+                <section class="bg-white rounded-xl p-6 shadow-lg">
+                  <h2 class="text-2xl font-bold text-purple-900 mb-6">Developer Tools</h2>
+                  <div class="flex flex-wrap">
+                    {{developerToolsTemplate}}
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      `,
+    },
+  ];
+  
+  export default resumeTemplates;
+  
